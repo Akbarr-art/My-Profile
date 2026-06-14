@@ -1,0 +1,324 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
+  <title>Biodata Sederhana | Profil Diri</title>
+  <!-- Bootstrap 5 CSS + Icons + (opsional) tema basic -->
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+  <!-- Font Awesome 6 (gratis) untuk ikon tambahan -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+  <!-- Google Fonts: Poppins dan Inter agar lebih rapi -->
+  <link href="https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,300;14..32,400;14..32,500;14..32,600;14..32,700&family=Poppins:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    body {
+      background: linear-gradient(145deg, #f4f7fc 0%, #e9eef3 100%);
+      font-family: 'Inter', sans-serif;
+      padding: 2rem 1rem;
+      min-height: 100vh;
+    }
+
+    /* Kartu biodata dengan efek soft shadow & rounded */
+    .bio-card {
+      max-width: 950px;
+      margin: 0 auto;
+      border: none;
+      border-radius: 2rem;
+      background: #ffffff;
+      box-shadow: 0 25px 45px -12px rgba(0, 0, 0, 0.2), 0 1px 3px rgba(0, 0, 0, 0.05);
+      transition: transform 0.2s ease;
+      overflow: hidden;
+    }
+
+    .bio-card:hover {
+      transform: translateY(-4px);
+    }
+
+    /* Bagian header profil dengan warna aksen biru lembut */
+    .profile-header {
+      background: linear-gradient(135deg, #1e2a3e 0%, #0f1a2c 100%);
+      padding: 1.8rem 2rem 1.5rem 2rem;
+      color: white;
+      text-align: center;
+    }
+
+    /* Lingkaran foto profil dengan efek border dan bayangan */
+    .foto-profil {
+      width: 150px;
+      height: 150px;
+      object-fit: cover;
+      border-radius: 50%;
+      border: 4px solid rgba(255, 255, 255, 0.9);
+      box-shadow: 0 15px 25px -8px rgba(0, 0, 0, 0.3);
+      background-color: #fff;
+      transition: 0.2s;
+    }
+
+    /* Nama dan gelar */
+    .nama-lengkap {
+      font-family: 'Poppins', sans-serif;
+      font-weight: 700;
+      font-size: 1.9rem;
+      margin-top: 1rem;
+      margin-bottom: 0.25rem;
+      letter-spacing: -0.5px;
+    }
+
+    .tagline {
+      font-size: 1rem;
+      font-weight: 400;
+      opacity: 0.85;
+      background: rgba(255, 255, 255, 0.15);
+      display: inline-block;
+      padding: 0.25rem 1.2rem;
+      border-radius: 40px;
+      backdrop-filter: blur(2px);
+    }
+
+    /* Badan biodata: dua kolom (info pribadi & detail) */
+    .info-section {
+      padding: 2rem 2rem 2rem 2rem;
+    }
+
+    .info-title {
+      font-size: 1.5rem;
+      font-weight: 600;
+      font-family: 'Poppins', sans-serif;
+      color: #1e2a3e;
+      border-left: 5px solid #0d6efd;
+      padding-left: 1rem;
+      margin-bottom: 1.5rem;
+    }
+
+    .detail-item {
+      margin-bottom: 1.1rem;
+      display: flex;
+      align-items: flex-start;
+      gap: 0.75rem;
+      flex-wrap: wrap;
+    }
+
+    .detail-icon {
+      width: 32px;
+      font-size: 1.25rem;
+      color: #0d6efd;
+      text-align: center;
+      margin-top: 0.2rem;
+    }
+
+    .detail-label {
+      font-weight: 600;
+      min-width: 100px;
+      color: #2c3e4e;
+    }
+
+    .detail-value {
+      color: #2d3e50;
+      font-weight: 500;
+      flex: 1;
+    }
+
+    /* Kartu stat / hobi / sosial media dengan grid */
+    .hobi-card, .skill-badge {
+      background: #f8fafc;
+      border-radius: 1.2rem;
+      padding: 0.5rem 1rem;
+      transition: all 0.2s;
+    }
+
+    .badge-soft {
+      background-color: #eef2ff;
+      color: #1e40af;
+      font-weight: 500;
+      padding: 0.5rem 1rem;
+      border-radius: 2rem;
+      margin-right: 0.5rem;
+      margin-bottom: 0.5rem;
+      display: inline-block;
+      font-size: 0.85rem;
+    }
+
+    .sosial-link {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: 42px;
+      height: 42px;
+      background: #f1f5f9;
+      border-radius: 50%;
+      color: #1e293b;
+      margin-right: 0.75rem;
+      transition: 0.2s;
+      font-size: 1.3rem;
+      text-decoration: none;
+    }
+
+    .sosial-link:hover {
+      background: #0d6efd;
+      color: white;
+      transform: translateY(-3px);
+    }
+
+    /* garis pemisah */
+    .divider-light {
+      background-color: #e2e8f0;
+      width: 100%;
+      height: 1px;
+      margin: 1.2rem 0;
+    }
+
+    /* Responsive */
+    @media (max-width: 768px) {
+      .bio-card {
+        margin: 0;
+        border-radius: 1.5rem;
+      }
+      .profile-header {
+        padding: 1.5rem 1rem;
+      }
+      .foto-profil {
+        width: 120px;
+        height: 120px;
+      }
+      .nama-lengkap {
+        font-size: 1.5rem;
+      }
+      .info-section {
+        padding: 1.5rem;
+      }
+      .detail-label {
+        min-width: 85px;
+      }
+    }
+  </style>
+</head>
+<body>
+
+<div class="container">
+  <div class="bio-card">
+    <!-- HEADER DENGAN FOTO PROFIL -->
+    <div class="profile-header">
+      <div class="d-flex justify-content-center">
+        <!-- Foto profil menggunakan placeholder gambar dari unsplash (gambar orang/netral) 
+             Namun agar lebih realistis dan offline-friendly, kami gunakan placeholder via https://randomuser.me/api/portraits 
+             Tapi menggunakan gambar bebas hak cipta dari placeholder picsum? 
+             Saya akan menggunakan gambar dari placeholder yang reliable (gambar abstrak profesional) 
+             Tapi lebih baik kita gunakan gambar ilustrasi pria/wanita dari UI Faces? Saya gunakan sumber gambar dari Cloudimage demo? 
+             Di sini agar selalu tampil cantik, menggunakan gambar dari 'randomuser.me' yang disimulasikan dengan foto wanita casual.
+             Namun karena bisa terjadi network issue, kita gunakan Gravatar style? Alternatif: foto default dari placekitten? tidak profesional.
+             Gunakan gambar dari 'https://randomuser.me/api/portraits/women/68.jpg' sebagai contoh foto profil menarik.
+             (Gambar bebas untuk contoh, bisa diganti dengan foto asli manapun)
+        -->
+        <img src="Akbar.jpeg" 
+             alt="Foto Profil" 
+             class="foto-profil"
+             onerror="this.onerror=null; this.src='https://ui-avatars.com/api/?background=0D6EFD&color=fff&rounded=true&size=150&name=Jane+Smith';">
+      </div>
+      <div class="nama-lengkap">Iman Akbar Susilo</div>
+      <div class="tagline mt-2">
+        <i class="fas fa-laptop-code me-1"></i> IT & Modder
+      </div>
+      <div class="mt-3">
+        <span class="badge bg-light text-dark me-1 px-3 py-2 rounded-pill"><i class="fas fa-map-marker-alt text-primary me-1"></i> Palembang, Indonesia</span>
+      </div>
+    </div>
+    
+    <!-- KONTEN BIODATA 2 KOLOM (Responsive) -->
+    <div class="info-section">
+      <div class="row g-4">
+        <!-- Kolom Kiri: Informasi Pribadi -->
+        <div class="col-md-6">
+          <div class="info-title">
+            <i class="fas fa-user-circle me-2"></i> Biodata Diri
+          </div>
+          <div class="detail-item">
+            <div class="detail-icon"><i class="fas fa-user"></i></div>
+            <div class="detail-label">Nama Lengkap</div>
+            <div class="detail-value">Iman Akbar Susilo</div>
+          </div>
+          <div class="detail-item">
+            <div class="detail-icon"><i class="fas fa-calendar-alt"></i></div>
+            <div class="detail-label">Tanggal Lahir</div>
+            <div class="detail-value">06 Desember 2002</div>
+          </div>
+          <div class="detail-item">
+            <div class="detail-icon"><i class="fas fa-venus-mars"></i></div>
+            <div class="detail-label">Jenis Kelamin</div>
+            <div class="detail-value">Laki-laki</div>
+          </div>
+          <div class="detail-item">
+            <div class="detail-icon"><i class="fas fa-phone-alt"></i></div>
+            <div class="detail-label">No. Telepon</div>
+            <div class="detail-value">+62 895 6394 76691</div>
+          </div>
+          <div class="detail-item">
+            <div class="detail-icon"><i class="fas fa-envelope"></i></div>
+            <div class="detail-label">Email</div>
+            <div class="detail-value">imanakbar238@gmail.com</div>
+          </div>
+          <div class="detail-item">
+            <div class="detail-icon"><i class="fas fa-map-pin"></i></div>
+            <div class="detail-label">Alamat</div>
+            <div class="detail-value">Jl. KI A Mangku Talang Kemang</div>
+          </div>
+          
+          <div class="divider-light"></div>
+          
+          <div class="mt-3">
+            <div class="info-title" style="font-size: 1.3rem;">
+              <i class="fas fa-heart"></i> Hobi & Minat
+            </div>
+            <div class="mt-2">
+             <span class="badge-soft"><i class="fas fa-futbol me-1"></i> Football</span>
+             <span class="badge-soft"><i class="fas fa-gamepad me-1"></i> Gaming</span>
+             <span class="badge-soft"><i class="fas fa-code me-1"></i> Web</span>
+             <span class="badge-soft"><i class="fas fa-music me-1"></i> Bermusik</span>
+            </div>
+          </div>
+        </div>
+        
+      </div>
+      
+      <!-- Baris tambahan: motto / kutipan -->
+      <div class="row mt-4 g-3">
+        <div class="col-12">
+          <div class="bg-light p-3 rounded-4 border-start border-primary border-4">
+            <p class="mb-0 fst-italic text-secondary"><i class="fas fa-quote-left me-2 text-primary"></i> "Chatnya diawal bikin suka tapi ternyata malah tambah luka"</p>
+            <div class="text-end mt-2 fw-semibold text-primary">— Iman Akbar</div>
+          </div>
+        </div>
+      </div>
+      
+      <!-- Footer sederhana -->
+      <div class="text-center mt-4 pt-2 border-top">
+        <small class="text-muted"><i class="far fa-copyright"></i> 2026 • My Profile | Iman Akbar</small>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- Bootstrap JS Bundle (opsional untuk interaksi, tapi tidak wajib) -->
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+<!-- Sedikit efek tambahan agar foto profil lebih hidup (tidak mengganggu) -->
+<script>
+  (function() {
+    // hanya efek minor: tooltip? Tidak diperlukan, tapi memberi sentuhan pada icon sosial media
+    var socialLinks = document.querySelectorAll('.sosial-link');
+    if(socialLinks.length > 0) {
+      socialLinks.forEach(link => {
+        link.addEventListener('mouseenter', function(e) {
+          this.style.transition = 'all 0.2s';
+        });
+      });
+    }
+    console.log("Biodata sederhana siap pakai dengan bootstrap dan foto profil.");
+  })();
+</script>
+</body>
+</html>
